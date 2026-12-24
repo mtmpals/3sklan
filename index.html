@@ -16,34 +16,50 @@
             --bg: #f1f5f9;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-        body { margin: 0; background: var(--bg); color: #0f172a; padding-bottom: 85px; }
+        body { margin: 0; background: var(--bg); color: #0f172a; padding-bottom: 90px; }
+
+        /* شاشة القفل */
+        #lockScreen {
+            position: fixed; inset: 0; background: var(--primary); color: white;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; padding: 20px; text-align: center;
+        }
+        #lockScreen input {
+            max-width: 240px; text-align: center; font-size: 1.5rem; letter-spacing: 6px;
+            background: #334155; color: white; border: 1px solid #475569; margin: 14px 0;
+        }
+
         header {
-            background: var(--primary); color: white; padding: 16px;
-            text-align: center; position: sticky; top: 0; z-index: 10;
+            background: var(--primary); color: white; padding: 14px 16px;
+            position: sticky; top: 0; z-index: 10;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
         }
-        header h1 { margin: 0; font-size: 1.3rem; }
-        header small { display: block; opacity: 0.85; font-size: 0.8rem; margin-top: 3px; }
+        header h1 { margin: 0; font-size: 1.1rem; }
+        header small { display: block; opacity: 0.85; font-size: 0.75rem; }
+        .header-actions { display: flex; gap: 6px; }
+
         .summary-bar {
-            display: flex; justify-content: space-around; background: #334155;
-            color: white; padding: 10px; font-size: 0.9rem;
+            display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap;
+            background: #334155; color: white; padding: 10px; font-size: 0.85rem; gap: 8px;
         }
-        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .container { max-width: 620px; margin: 0 auto; padding: 15px; }
         .card {
             background: white; border-radius: 10px; padding: 15px;
             margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
         }
         .customer-row {
-            display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px;
         }
-        .customer-info h3 { margin: 0 0 4px 0; font-size: 1.1rem; }
-        .customer-info span { font-size: 0.85rem; color: #64748b; }
-        .debt-amount { font-weight: bold; font-size: 1.15rem; color: var(--danger); }
+        .customer-info h3 { margin: 0 0 4px 0; font-size: 1.08rem; }
+        .customer-info span { font-size: 0.82rem; color: #64748b; }
+        .debt-amount { font-weight: bold; font-size: 1.05rem; color: var(--danger); text-align: left; }
+        .debt-sub { font-size: 0.78rem; color: #64748b; font-weight: normal; margin-top: 2px; }
         .debt-zero { color: var(--success); }
+
         .btn {
             border: none; border-radius: 8px; padding: 10px 12px;
-            color: white; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+            color: white; font-weight: bold; cursor: pointer; font-size: 0.88rem;
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
         }
         .btn-primary { background: var(--accent); }
@@ -52,22 +68,27 @@
         .btn-success { background: var(--success); }
         .btn-wa { background: var(--whatsapp); }
         .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: #334155; }
-        input, select {
-            width: 100%; padding: 10px; margin: 6px 0 12px 0;
+        .btn-sm { padding: 6px 10px; font-size: 0.78rem; background: #334155; }
+
+        input {
+            width: 100%; padding: 10px; margin: 6px 0 10px 0;
             border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem;
         }
-        .search-box { background: white; border: 1px solid #cbd5e1; margin-bottom: 15px; }
+        .preview-old {
+            font-size: 0.82rem; color: #0284c7; margin: -6px 0 10px 0; font-weight: 600;
+        }
+        .search-box { background: white; border: 1px solid #cbd5e1; margin-bottom: 14px; }
         .fab {
             position: fixed; bottom: 20px; left: 20px;
             background: var(--accent); color: white; width: 56px; height: 56px;
             border-radius: 50%; font-size: 28px; border: none;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2); cursor: pointer;
         }
-        .hidden { display: none; }
+        .hidden { display: none !important; }
         .print-only { display: none; }
         .tx-item {
             border-bottom: 1px solid #e2e8f0; padding: 10px 0;
-            display: flex; justify-content: space-between; align-items: center;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
         .tx-item:last-child { border-bottom: none; }
         .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
@@ -80,7 +101,7 @@
 
         @media print {
             header, .summary-bar, #fabBtn, .actions-grid, .actions-grid-3,
-            .card:has(h4), button, .backup-section, #profileView > button {
+            .card:has(h4), button, .backup-section, #profileView > button, #lockScreen {
                 display: none !important;
             }
             .print-only { display: block !important; }
@@ -92,99 +113,143 @@
 </head>
 <body>
 
-<header>
-    <h1>📒 بقالية عسقلان — دفتر الديون</h1>
-    <small>المخيم خلف الهلال الأحمر الفلسطيني • 0938433123</small>
-</header>
-<div class="summary-bar">
-    <div>إجمالي الديون: <strong id="totalAllDebts">0</strong></div>
-    <div>عدد الزبائن: <strong id="totalCustomers">0</strong></div>
+<!-- شاشة القفل -->
+<div id="lockScreen">
+    <div style="font-size: 3rem; margin-bottom: 10px;">🔒</div>
+    <h2 style="margin: 0 0 6px 0;">بقالية عسقلان</h2>
+    <p style="margin: 0; opacity: 0.85; font-size: 0.9rem;">أدخل رمز PIN لفتح دفتر الديون</p>
+    <p id="defaultPinHint" style="margin: 6px 0 0 0; opacity: 0.7; font-size: 0.78rem;"></p>
+    <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" onkeyup="if(event.key==='Enter') unlockApp()">
+    <button class="btn btn-primary" style="width: 240px;" onclick="unlockApp()">فتح الدفتر</button>
+    <p id="lockError" style="color: #fca5a5; font-size: 0.85rem; margin-top: 10px;"></p>
 </div>
 
-<!-- الشاشة الرئيسية: قائمة الزبائن -->
-<div id="homeView" class="container">
-    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم الزبون أو رقم الهاتف..." onkeyup="renderCustomers()">
-    <div id="customersList"></div>
+<!-- محتوى التطبيق -->
+<div id="appContent" class="hidden">
+    <header>
+        <div style="text-align: right;">
+            <h1>📒 بقالية عسقلان</h1>
+            <small>المخيم خلف الهلال الأحمر • 0938433123</small>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-sm" onclick="showView('changePinView')">🔑 PIN</button>
+            <button class="btn btn-sm" onclick="lockApp()">🔒 قفل</button>
+        </div>
+    </header>
 
-    <div class="backup-section">
-        <button class="btn btn-outline" onclick="exportData()">⬇️ حفظ نسخة احتياطية</button>
-        <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة</button>
-        <input type="file" id="importFile" class="hidden" accept=".json" onchange="importData(event)">
-    </div>
-</div>
-
-<!-- شاشة إضافة زبون جديد -->
-<div id="addCustomerView" class="container hidden">
-    <div class="card">
-        <h3>إضافة زبون جديد</h3>
-        <label>اسم الزبون:</label>
-        <input type="text" id="custName" placeholder="مثال: أبو أحمد">
-        <label>رقم الواتساب (مع رمز الدولة بدون + أو أصفار بالبداية):</label>
-        <input type="tel" id="custPhone" placeholder="مثال: 9639XXXXXXXX">
-        <label>دين افتتاحي (اختياري):</label>
-        <input type="number" id="initialDebt" placeholder="0">
-        <label>ملاحظة الدين الافتتاحي:</label>
-        <input type="text" id="initialNote" placeholder="مثال: رصيد سابق">
-        <button class="btn btn-primary btn-full" onclick="saveCustomer()">حفظ الزبون</button>
-        <button class="btn btn-outline btn-full" style="margin-top:8px;" onclick="showView('homeView')">إلغاء</button>
-    </div>
-</div>
-
-<!-- شاشة ملف الزبون وتفاصيل ديونه -->
-<div id="profileView" class="container hidden">
-    <button class="btn btn-outline" style="margin-bottom: 12px;" onclick="showView('homeView')">➡️ رجوع للقائمة</button>
-
-    <!-- ترويسة رسمية للطباعة والـ PDF فقط -->
-    <div id="printHeader" class="card print-only" style="text-align:center; border-bottom:2px solid #0f172a;">
-        <h2 style="margin:0 0 4px 0;">بقالية عسقلان</h2>
-        <div style="font-size:0.9rem; color:#334155;">المخيم خلف الهلال الأحمر الفلسطيني</div>
-        <div style="font-size:0.9rem; color:#334155;">هاتف: 0938433123</div>
-        <div id="printDate" style="font-size:0.8rem; color:#64748b; margin-top:4px;"></div>
+    <div class="summary-bar">
+        <div>إجمالي الديون: <strong id="totalAllDebtsNew">0</strong> ل.س جديدة</div>
+        <div id="totalAllDebtsOld" style="opacity:0.9;">0 ل.س قديمة</div>
+        <div>الزبائن: <strong id="totalCustomers">0</strong></div>
     </div>
 
-    <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:start;">
-            <div>
-                <h2 id="profName" style="margin:0;"></h2>
-                <span id="profPhone" style="color:#64748b; font-size:0.9rem;"></span>
+    <!-- الشاشة الرئيسية -->
+    <div id="homeView" class="container">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث باسم الزبون أو رقم الهاتف..." onkeyup="renderCustomers()">
+        <div id="customersList"></div>
+
+        <div class="backup-section">
+            <button class="btn btn-outline" onclick="exportData()">⬇️ حفظ نسخة احتياطية</button>
+            <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة</button>
+            <input type="file" id="importFile" class="hidden" accept=".json" onchange="importData(event)">
+        </div>
+    </div>
+
+    <!-- تغيير رمز PIN -->
+    <div id="changePinView" class="container hidden">
+        <div class="card">
+            <h3>تغيير رمز PIN</h3>
+            <label>الرمز الحالي:</label>
+            <input type="password" id="currentPinInput" inputmode="numeric" placeholder="مثال: 1234">
+            <label>الرمز الجديد (4 أرقام أو أكثر):</label>
+            <input type="password" id="newPinInput" inputmode="numeric" placeholder="الرمز الجديد">
+            <label>تأكيد الرمز الجديد:</label>
+            <input type="password" id="confirmPinInput" inputmode="numeric" placeholder="أعد كتابة الرمز الجديد">
+            <button class="btn btn-primary btn-full" onclick="changePin()">حفظ الرمز الجديد</button>
+            <button class="btn btn-outline btn-full" style="margin-top:8px;" onclick="showView('homeView')">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- إضافة زبون جديد -->
+    <div id="addCustomerView" class="container hidden">
+        <div class="card">
+            <h3>إضافة زبون جديد</h3>
+            <label>اسم الزبون:</label>
+            <input type="text" id="custName" placeholder="مثال: أبو أحمد">
+            <label>رقم الواتساب (مع رمز الدولة):</label>
+            <input type="tel" id="custPhone" placeholder="مثال: 9639XXXXXXXX">
+            <label>دين افتتاحي (بالليرة السورية الجديدة - اختياري):</label>
+            <input type="number" step="any" id="initialDebt" placeholder="0" oninput="updatePreview('initialDebt', 'initOldPreview')">
+            <div id="initOldPreview" class="preview-old">يعادل: 0 ل.س قديمة</div>
+            <label>ملاحظة الدين الافتتاحي:</label>
+            <input type="text" id="initialNote" placeholder="مثال: رصيد سابق">
+            <button class="btn btn-primary btn-full" onclick="saveCustomer()">حفظ الزبون</button>
+            <button class="btn btn-outline btn-full" style="margin-top:8px;" onclick="showView('homeView')">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- ملف الزبون -->
+    <div id="profileView" class="container hidden">
+        <button class="btn btn-outline" style="margin-bottom: 12px;" onclick="showView('homeView')">➡️ رجوع للقائمة</button>
+
+        <div id="printHeader" class="card print-only" style="text-align:center; border-bottom:2px solid #0f172a;">
+            <h2 style="margin:0 0 4px 0;">بقالية عسقلان</h2>
+            <div style="font-size:0.9rem; color:#334155;">المخيم خلف الهلال الأحمر الفلسطيني</div>
+            <div style="font-size:0.9rem; color:#334155;">هاتف: 0938433123</div>
+            <div id="printDate" style="font-size:0.8rem; color:#64748b; margin-top:4px;"></div>
+        </div>
+
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+                <div>
+                    <h2 id="profName" style="margin:0;"></h2>
+                    <span id="profPhone" style="color:#64748b; font-size:0.9rem;"></span>
+                </div>
+                <div style="text-align:left;">
+                    <div style="font-size:0.8rem; color:#64748b;">المبلغ المتبقي</div>
+                    <div id="profTotalNew" class="debt-amount" style="font-size:1.25rem;"></div>
+                    <div id="profTotalOld" class="debt-sub"></div>
+                </div>
             </div>
-            <div style="text-align:left;">
-                <div style="font-size:0.8rem; color:#64748b;">المبلغ المتبقي</div>
-                <div id="profTotal" class="debt-amount" style="font-size:1.4rem;"></div>
+
+            <div class="actions-grid-3">
+                <button class="btn btn-wa" onclick="sendWhatsApp()">💬 واتساب</button>
+                <button class="btn btn-primary" onclick="printStatement()">📄 كشف PDF</button>
+                <button class="btn btn-outline" onclick="deleteCustomer()">🗑️ حذف</button>
+            </div>
+            <button class="btn btn-outline btn-full" onclick="copyStatement()">📋 نسخ نص كشف الحساب</button>
+        </div>
+
+        <div class="card">
+            <h4 style="margin-top:0;">تسجيل حركة جديدة (بالليرة الجديدة)</h4>
+            <div style="display:flex; gap:8px;">
+                <input type="number" step="any" id="txAmount" placeholder="المبلغ (جديدة)" oninput="updatePreview('txAmount', 'txOldPreview')">
+                <input type="text" id="txNote" placeholder="البيان (أغراض / دفعة)">
+            </div>
+            <div id="txOldPreview" class="preview-old">يعادل: 0 ل.س قديمة</div>
+            <div class="actions-grid" style="margin:0;">
+                <button class="btn btn-danger" onclick="addTransaction('debt')">➕ إضافة دين</button>
+                <button class="btn btn-success" onclick="addTransaction('payment')">➖ تسديد دفعة</button>
             </div>
         </div>
 
-        <div class="actions-grid-3">
-            <button class="btn btn-wa" onclick="sendWhatsApp()">💬 واتساب</button>
-            <button class="btn btn-primary" onclick="printStatement()">📄 كشف PDF</button>
-            <button class="btn btn-outline" onclick="deleteCustomer()">🗑️ حذف</button>
-        </div>
-        <button class="btn btn-outline btn-full" onclick="copyStatement()">📋 نسخ نص كشف الحساب</button>
-    </div>
-
-    <!-- إضافة حركة يومية -->
-    <div class="card">
-        <h4 style="margin-top:0;">تسجيل حركة جديدة</h4>
-        <div style="display:flex; gap:8px;">
-            <input type="number" id="txAmount" placeholder="المبلغ">
-            <input type="text" id="txNote" placeholder="البيان (أغراض / دفعة)">
-        </div>
-        <div class="actions-grid" style="margin:0;">
-            <button class="btn btn-danger" onclick="addTransaction('debt')">➕ إضافة دين</button>
-            <button class="btn btn-success" onclick="addTransaction('payment')">➖ تسديد دفعة</button>
+        <div class="card">
+            <h4 style="margin-top:0;">سجل الحركات</h4>
+            <div id="txHistory"></div>
         </div>
     </div>
 
-    <!-- سجل الحركات -->
-    <div class="card">
-        <h4 style="margin-top:0;">سجل الحركات</h4>
-        <div id="txHistory"></div>
-    </div>
+    <button id="fabBtn" class="fab" onclick="showView('addCustomerView')">+</button>
 </div>
-
-<button id="fabBtn" class="fab" onclick="showView('addCustomerView')">+</button>
 
 <script>
+    const FX_RATE = 100; // 1 ليرة سورية جديدة = 100 ليرة سورية قديمة
+    const DEFAULT_PIN = "1234";
+    const PIN_STORAGE_KEY = "asqalan_pin_hash_v1";
+    const DB_STORAGE_KEY = "asqalan_encrypted_db_v2";
+    const LEGACY_DB_KEY = "asqalan_encrypted_db";
+    const LEGACY_PLAIN_KEY = "shop_debts_db";
+
     const SHOP_INFO = {
         name: 'بقالية عسقلان',
         address: 'المخيم خلف الهلال الأحمر الفلسطيني',
@@ -195,16 +260,170 @@
         navigator.serviceWorker.register('sw.js').catch(() => {});
     }
 
-    let customers = JSON.parse(localStorage.getItem('shop_debts_db')) || [];
+    let customers = [];
     let currentCustomerId = null;
+    let activeCryptoKey = null;
 
-    function saveDB() {
-        localStorage.setItem('shop_debts_db', JSON.stringify(customers));
+    function formatCurrencyPair(amountNew) {
+        const safeNew = Number(amountNew) || 0;
+        const oldVal = Math.round(safeNew * FX_RATE);
+        const newFormatted = Number.isInteger(safeNew) ? safeNew.toLocaleString() : safeNew.toLocaleString(undefined, { maximumFractionDigits: 2 });
+        return {
+            newText: `${newFormatted} ل.س جديدة`,
+            oldText: `${oldVal.toLocaleString()} ل.س قديمة`,
+            bothInline: `${newFormatted} ل.س جديدة (${oldVal.toLocaleString()} قديمة)`
+        };
+    }
+
+    function updatePreview(inputId, targetId) {
+        const val = parseFloat(document.getElementById(inputId).value) || 0;
+        const pair = formatCurrencyPair(val);
+        document.getElementById(targetId).textContent = `يعادل: ${pair.oldText}`;
+    }
+
+    async function sha256(text) {
+        const msgBuffer = new TextEncoder().encode(text);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function ensurePinInitialized() {
+        let hash = localStorage.getItem(PIN_STORAGE_KEY);
+        if (!hash) {
+            hash = await sha256(DEFAULT_PIN);
+            localStorage.setItem(PIN_STORAGE_KEY, hash);
+            document.getElementById('defaultPinHint').textContent = 'الرمز الافتراضي الأولي: 1234 (يمكن تغييره بعد الدخول)';
+        } else {
+            document.getElementById('defaultPinHint').textContent = '';
+        }
+        return hash;
+    }
+
+    async function deriveKey(pin) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: enc.encode("asqalan-salt-2026"), iterations: 100000, hash: "SHA-256" },
+            keyMaterial,
+            { name: "AES-GCM", length: 256 },
+            false,
+            ["encrypt", "decrypt"]
+        );
+    }
+
+    async function unlockApp() {
+        const pin = document.getElementById('pinInput').value.trim();
+        const errorEl = document.getElementById('lockError');
+        if (!pin) return;
+
+        const storedHash = await ensurePinInitialized();
+        const enteredHash = await sha256(pin);
+
+        if (enteredHash !== storedHash) {
+            errorEl.textContent = "❌ رمز PIN غير صحيح";
+            document.getElementById('pinInput').value = '';
+            return;
+        }
+
+        errorEl.textContent = "";
+        activeCryptoKey = await deriveKey(pin);
+
+        try {
+            await loadEncryptedDB(pin);
+        } catch (e) {
+            errorEl.textContent = "تعذر فك تشفير البيانات، تأكد من الرمز.";
+            activeCryptoKey = null;
+            return;
+        }
+
+        document.getElementById('pinInput').value = '';
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('appContent').classList.remove('hidden');
+        showView('homeView');
         renderCustomers();
     }
 
+    function lockApp() {
+        activeCryptoKey = null;
+        customers = [];
+        document.getElementById('appContent').classList.add('hidden');
+        document.getElementById('lockScreen').classList.remove('hidden');
+        ensurePinInitialized();
+    }
+
+    async function changePin() {
+        const curr = document.getElementById('currentPinInput').value.trim();
+        const next = document.getElementById('newPinInput').value.trim();
+        const confirm = document.getElementById('confirmPinInput').value.trim();
+
+        const storedHash = await ensurePinInitialized();
+        if ((await sha256(curr)) !== storedHash) {
+            return alert('الرمز الحالي غير صحيح');
+        }
+        if (next.length < 4) {
+            return alert('الرمز الجديد يجب أن يكون 4 أرقام أو أكثر');
+        }
+        if (next !== confirm) {
+            return alert('تأكيد الرمز الجديد غير متطابق');
+        }
+
+        const newHash = await sha256(next);
+        localStorage.setItem(PIN_STORAGE_KEY, newHash);
+        activeCryptoKey = await deriveKey(next);
+        await saveDB();
+
+        document.getElementById('currentPinInput').value = '';
+        document.getElementById('newPinInput').value = '';
+        document.getElementById('confirmPinInput').value = '';
+        alert('تم تغيير رمز PIN وتشفير البيانات بالرمز الجديد بنجاح.');
+        showView('homeView');
+    }
+
+    async function saveDB() {
+        if (!activeCryptoKey) return;
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const encoded = new TextEncoder().encode(JSON.stringify(customers));
+        const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, activeCryptoKey, encoded);
+
+        const payload = {
+            iv: Array.from(iv),
+            data: Array.from(new Uint8Array(ciphertext))
+        };
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(payload));
+        renderCustomers();
+    }
+
+    async function decryptPayload(payloadRaw, key) {
+        const payload = JSON.parse(payloadRaw);
+        const iv = new Uint8Array(payload.iv);
+        const data = new Uint8Array(payload.data);
+        const decrypted = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, data);
+        return JSON.parse(new TextDecoder().decode(decrypted));
+    }
+
+    async function loadEncryptedDB(pin) {
+        const currentRaw = localStorage.getItem(DB_STORAGE_KEY);
+        const legacyEncRaw = localStorage.getItem(LEGACY_DB_KEY);
+        const legacyPlainRaw = localStorage.getItem(LEGACY_PLAIN_KEY);
+
+        if (currentRaw) {
+            customers = await decryptPayload(currentRaw, activeCryptoKey);
+        } else if (legacyEncRaw) {
+            const legacyKey = await deriveKey(pin);
+            customers = await decryptPayload(legacyEncRaw, legacyKey);
+            await saveDB();
+            localStorage.removeItem(LEGACY_DB_KEY);
+        } else if (legacyPlainRaw) {
+            customers = JSON.parse(legacyPlainRaw);
+            await saveDB();
+            localStorage.removeItem(LEGACY_PLAIN_KEY);
+        } else {
+            customers = [];
+        }
+    }
+
     function showView(viewId) {
-        ['homeView', 'addCustomerView', 'profileView'].forEach(id => {
+        ['homeView', 'addCustomerView', 'profileView', 'changePinView'].forEach(id => {
             document.getElementById(id).classList.add('hidden');
         });
         document.getElementById(viewId).classList.remove('hidden');
@@ -217,7 +436,7 @@
         return phone;
     }
 
-    function saveCustomer() {
+    async function saveCustomer() {
         const name = document.getElementById('custName').value.trim();
         const phone = normalizePhone(document.getElementById('custPhone').value);
         const initDebt = parseFloat(document.getElementById('initialDebt').value) || 0;
@@ -225,37 +444,27 @@
 
         if (!name) return alert('يرجى إدخال اسم الزبون');
 
-        const newCust = {
-            id: Date.now(),
-            name,
-            phone,
-            transactions: []
-        };
-
+        const newCust = { id: Date.now(), name, phone, transactions: [] };
         if (initDebt > 0) {
             newCust.transactions.push({
-                id: Date.now() + 1,
-                type: 'debt',
-                amount: initDebt,
-                note: initNote,
-                date: new Date().toLocaleDateString('ar-EG')
+                id: Date.now() + 1, type: 'debt', amount: initDebt,
+                note: initNote, date: new Date().toLocaleDateString('ar-EG')
             });
         }
 
         customers.push(newCust);
-        saveDB();
+        await saveDB();
 
         document.getElementById('custName').value = '';
         document.getElementById('custPhone').value = '';
         document.getElementById('initialDebt').value = '';
         document.getElementById('initialNote').value = '';
+        updatePreview('initialDebt', 'initOldPreview');
         showView('homeView');
     }
 
     function calculateBalance(cust) {
-        return cust.transactions.reduce((acc, tx) => {
-            return tx.type === 'debt' ? acc + tx.amount : acc - tx.amount;
-        }, 0);
+        return cust.transactions.reduce((acc, tx) => tx.type === 'debt' ? acc + Number(tx.amount) : acc - Number(tx.amount), 0);
     }
 
     function renderCustomers() {
@@ -272,6 +481,7 @@
 
         filtered.forEach(cust => {
             const balance = calculateBalance(cust);
+            const pair = formatCurrencyPair(balance);
             const card = document.createElement('div');
             card.className = 'card customer-row';
             card.onclick = () => openProfile(cust.id);
@@ -281,14 +491,17 @@
                     <span>${cust.phone || 'بدون رقم'} • ${cust.transactions.length} حركات</span>
                 </div>
                 <div class="debt-amount ${balance <= 0 ? 'debt-zero' : ''}">
-                    ${balance.toLocaleString()}
+                    <div>${pair.newText}</div>
+                    <div class="debt-sub">${pair.oldText}</div>
                 </div>
             `;
             listEl.appendChild(card);
         });
 
-        document.getElementById('totalAllDebts').innerText = grandTotal.toLocaleString();
-        document.getElementById('totalCustomers').innerText = customers.length;
+        const totalPair = formatCurrencyPair(grandTotal);
+        document.getElementById('totalAllDebtsNew').textContent = totalPair.newText.replace(' ل.س جديدة', '');
+        document.getElementById('totalAllDebtsOld').textContent = totalPair.oldText;
+        document.getElementById('totalCustomers').textContent = customers.length;
     }
 
     function openProfile(id) {
@@ -296,12 +509,15 @@
         const cust = customers.find(c => c.id === id);
         if (!cust) return;
 
-        document.getElementById('profName').innerText = cust.name;
-        document.getElementById('profPhone').innerText = cust.phone || 'لا يوجد رقم مسجل';
+        document.getElementById('profName').textContent = cust.name;
+        document.getElementById('profPhone').textContent = cust.phone || 'لا يوجد رقم مسجل';
+
         const balance = calculateBalance(cust);
-        const totalEl = document.getElementById('profTotal');
-        totalEl.innerText = balance.toLocaleString();
-        totalEl.className = 'debt-amount ' + (balance <= 0 ? 'debt-zero' : '');
+        const pair = formatCurrencyPair(balance);
+        const totalNewEl = document.getElementById('profTotalNew');
+        totalNewEl.textContent = pair.newText;
+        totalNewEl.className = 'debt-amount ' + (balance <= 0 ? 'debt-zero' : '');
+        document.getElementById('profTotalOld').textContent = pair.oldText;
 
         const historyEl = document.getElementById('txHistory');
         historyEl.innerHTML = '';
@@ -311,6 +527,7 @@
         } else {
             [...cust.transactions].reverse().forEach(tx => {
                 const isDebt = tx.type === 'debt';
+                const txPair = formatCurrencyPair(tx.amount);
                 const row = document.createElement('div');
                 row.className = 'tx-item';
                 row.innerHTML = `
@@ -318,50 +535,48 @@
                         <strong>${tx.note || (isDebt ? 'دين جديد' : 'دفعة نقدية')}</strong>
                         <div style="font-size:0.8rem; color:#64748b;">${tx.date}</div>
                     </div>
-                    <div style="font-weight:bold; color:${isDebt ? 'var(--danger)' : 'var(--success)'}">
-                        ${isDebt ? '+' : '-'}${tx.amount.toLocaleString()}
+                    <div style="font-weight:bold; text-align:left; color:${isDebt ? 'var(--danger)' : 'var(--success)'}">
+                        <div>${isDebt ? '+' : '-'}${txPair.newText}</div>
+                        <div class="debt-sub">${isDebt ? '+' : '-'}${txPair.oldText}</div>
                     </div>
                 `;
                 historyEl.appendChild(row);
             });
         }
-
         showView('profileView');
     }
 
-    function addTransaction(type) {
+    async function addTransaction(type) {
         const amount = parseFloat(document.getElementById('txAmount').value);
         const note = document.getElementById('txNote').value.trim();
-
-        if (!amount || amount <= 0) return alert('يرجى إدخال مبلغ صحيح');
+        if (!amount || amount <= 0) return alert('يرجى إدخال مبلغ صحيح بالليرة السورية الجديدة');
 
         const cust = customers.find(c => c.id === currentCustomerId);
         cust.transactions.push({
-            id: Date.now(),
-            type,
-            amount,
+            id: Date.now(), type, amount,
             note: note || (type === 'debt' ? 'مشتريات' : 'دفعة حساب'),
             date: new Date().toLocaleDateString('ar-EG')
         });
 
         document.getElementById('txAmount').value = '';
         document.getElementById('txNote').value = '';
-        saveDB();
+        updatePreview('txAmount', 'txOldPreview');
+        await saveDB();
         openProfile(currentCustomerId);
     }
 
     function buildStatementText(cust) {
         const balance = calculateBalance(cust);
+        const balPair = formatCurrencyPair(balance);
         const lines = [...cust.transactions].reverse().map(t => {
             const sign = t.type === 'debt' ? '+' : '-';
             const label = t.type === 'debt' ? 'دين' : 'دفعة';
-            return `${t.date} | ${label}: ${t.note} (${sign}${t.amount.toLocaleString()})`;
+            const pair = formatCurrencyPair(t.amount);
+            return `${t.date} | ${label}: ${t.note} (${sign}${pair.bothInline})`;
         });
 
         return [
-            SHOP_INFO.name,
-            SHOP_INFO.address,
-            `هاتف: ${SHOP_INFO.phone}`,
+            SHOP_INFO.name, SHOP_INFO.address, `هاتف: ${SHOP_INFO.phone}`,
             `----------------------------`,
             `كشف حساب الزبون: ${cust.name}`,
             `الهاتف: ${cust.phone || 'غير مسجل'}`,
@@ -369,7 +584,7 @@
             `----------------------------`,
             ...(lines.length ? lines : ['لا توجد حركات مسجلة']),
             `----------------------------`,
-            `الرصيد المتبقي: ${balance.toLocaleString()}`
+            `الرصيد المتبقي: ${balPair.bothInline}`
         ].join('\n');
     }
 
@@ -378,27 +593,27 @@
         if (!cust || !cust.phone) return alert('يرجى إضافة رقم هاتف للزبون أولاً');
 
         const balance = calculateBalance(cust);
-        const lastTxs = cust.transactions.slice(-3).map(t =>
-            `- ${t.date}: ${t.note} (${t.type === 'debt' ? '+' : '-'}${t.amount.toLocaleString()})`
-        ).join('\n');
+        const balPair = formatCurrencyPair(balance);
+        const lastTxs = cust.transactions.slice(-3).map(t => {
+            const pair = formatCurrencyPair(t.amount);
+            return `- ${t.date}: ${t.note} (${t.type === 'debt' ? '+' : '-'}${pair.bothInline})`;
+        }).join('\n');
 
         const message = [
             `مرحباً ${cust.name}،`,
             `تذكير من *${SHOP_INFO.name}* (${SHOP_INFO.address}).`,
-            `الرصيد المتبقي: *${balance.toLocaleString()}*`,
+            `الرصيد المتبقي: *${balPair.bothInline}*`,
             lastTxs ? `\nآخر الحركات:\n${lastTxs}` : '',
             `\nللتواصل: ${SHOP_INFO.phone}`
         ].filter(Boolean).join('\n');
 
-        const url = `https://wa.me/${cust.phone}?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank');
+        window.open(`https://wa.me/${cust.phone}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
     function copyStatement() {
         const cust = customers.find(c => c.id === currentCustomerId);
         if (!cust) return;
-        const text = buildStatementText(cust);
-        navigator.clipboard.writeText(text)
+        navigator.clipboard.writeText(buildStatementText(cust))
             .then(() => alert('تم نسخ كشف الحساب، يمكنك لصقه في واتساب.'))
             .catch(() => alert('تعذر النسخ التلقائي على هذا المتصفح.'));
     }
@@ -406,18 +621,17 @@
     function printStatement() {
         const cust = customers.find(c => c.id === currentCustomerId);
         if (!cust) return;
-        document.getElementById('printDate').innerText =
-            `تاريخ الكشف: ${new Date().toLocaleDateString('ar-EG')}`;
+        document.getElementById('printDate').textContent = `تاريخ الكشف: ${new Date().toLocaleDateString('ar-EG')}`;
         const prevTitle = document.title;
         document.title = `كشف_حساب_${cust.name}_بقالية_عسقلان`;
         window.print();
         setTimeout(() => { document.title = prevTitle; }, 500);
     }
 
-    function deleteCustomer() {
+    async function deleteCustomer() {
         if (confirm('هل أنت متأكد من حذف ملف هذا الزبون نهائياً؟')) {
             customers = customers.filter(c => c.id !== currentCustomerId);
-            saveDB();
+            await saveDB();
             showView('homeView');
         }
     }
@@ -434,13 +648,13 @@
         const file = event.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = function(e) {
+        reader.onload = async function(e) {
             try {
                 const parsed = JSON.parse(e.target.result);
                 if (!Array.isArray(parsed)) throw new Error();
                 customers = parsed;
-                saveDB();
-                alert('تمت استعادة البيانات بنجاح!');
+                await saveDB();
+                alert('تمت استعادة البيانات وتشفيرها بنجاح!');
             } catch (err) {
                 alert('ملف غير صالح');
             }
@@ -448,7 +662,7 @@
         reader.readAsText(file);
     }
 
-    renderCustomers();
+    ensurePinInitialized();
 </script>
 </body>
 </html>
