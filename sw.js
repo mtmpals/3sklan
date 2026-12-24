@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asqalan-debts-v3';
+const CACHE_NAME = 'asqalan-debts-v6';
 const ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {
